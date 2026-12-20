@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Ayoub — Executive CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --teal: #0d7c7b;
+      --gold: #c4a258;
+      --text: #1c2735;
+      --muted: #526277;
+      --border: #d8e0ea;
+      --bg: #f3f6fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.52;
+      font-size: 13.5px;
+    }
+    .toolbar {
+      max-width: 860px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .btn--primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .sheet {
+      max-width: 860px;
+      margin: 16px auto 40px;
+      background: #fff;
+      padding: 40px 44px;
+      border-radius: 10px;
+      box-shadow: 0 10px 34px rgba(11, 31, 58, 0.08);
+      border-top: 6px solid var(--navy);
+    }
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: var(--navy);
+    }
+    .role {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal);
+      margin: 0 0 6px;
+    }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    section { margin-bottom: 22px; }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 4px;
+      margin: 0 0 12px;
+    }
+    .exp { margin-bottom: 14px; page-break-inside: avoid; }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .exp-role { font-weight: 700; color: var(--navy); font-size: 14px; }
+    .exp-date { font-size: 12px; color: var(--muted); font-style: italic; }
+    .exp-org { font-size: 12.5px; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    ul { margin: 4px 0 0; padding-left: 18px; }
+    li { margin-bottom: 2.5px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .note {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      background: #f8fafc;
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      margin-top: 8px;
+    }
+    @media print {
+      body { background: #fff; font-size: 11.5px; }
+      .toolbar { display: none; }
+      .sheet {
+        margin: 0;
+        padding: 20px 24px;
+        box-shadow: none;
+        border-radius: 0;
+        border-top-width: 4px;
+      }
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 24px 20px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn">← Back to Portfolio</a>
+    <button type="button" class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <article class="sheet" id="cv-root"></article>
+
+  <script src="data/content.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      const root = document.getElementById("cv-root");
+      if (!D || !root) return;
+
+      const esc = (s) =>
+        String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      const email = D.profile.email?.trim() || D.profile.emailPlaceholder;
+      const linkedin = D.profile.linkedinUrl?.trim() || D.profile.linkedinPlaceholder;
+
+      root.innerHTML = `
+        <header>
+          <h1>${esc(D.profile.name)}</h1>
+          <p class="role">${esc(D.profile.headline)}</p>
+          <p style="font-size:12px;color:#526277;margin:0 0 8px;">${esc(D.profile.headlineExtended)}</p>
+          <div class="meta">
+            <span>Location: ${esc(D.profile.location)}</span>
+            <span>Email: ${esc(email)}</span>
+            <span>LinkedIn: ${esc(linkedin)}</span>
+          </div>
+        </header>
+
+        <section>
+          <h2>Executive Profile</h2>
+          ${D.profile.introduction.map((p) => `<p style="margin:0 0 7px;">${esc(p)}</p>`).join("")}
+        </section>
+
+        <section>
+          <h2>Professional Experience</h2>
+          ${D.experience
+            .map(
+              (e) => `
+              <div class="exp">
+                <div class="exp-head">
+                  <span class="exp-role">${esc(e.role)}</span>
+                  <span class="exp-date">${esc(e.period)} | ${esc(e.location)}</span>
+                </div>
+                <div class="exp-org">${esc(e.organization)}</div>
+                <ul>
+                  ${e.responsibilities.slice(0, 3).map((r) => `<li>${esc(r)}</li>`).join("")}
+                  ${e.achievements.slice(0, 2).map((a) => `<li>${esc(a)}</li>`).join("")}
+                </ul>
+              </div>`
+            )
+            .join("")}
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          ${D.education
+            .map(
+              (ed) => `
+              <div class="exp">
+                <div class="exp-head">
+                  <span class="exp-role">${esc(ed.degree)} — ${esc(ed.institution)}</span>
+                  <span class="exp-date">${esc(ed.meta)} · ${esc(ed.period)}</span>
+                </div>
+                ${ed.thesis ? `<p style="margin:3px 0 0;font-size:12.5px;"><em>Thesis:</em> "${esc(ed.thesis)}"</p>` : ""}
+              </div>`
+            )
+            .join("")}
+        </section>
+
+        <section class="two-col">
+          <div>
+            <h2>Core Expertise</h2>
+            <div class="chips">
+              ${D.expertise.map((x) => `<span class="chip">${esc(x.title)}</span>`).join("")}
+            </div>
+          </div>
+          <div>
+            <h2>Digital &amp; Technical Tools</h2>
+            ${D.skills
+              .map(
+                (g) => `
+                <p style="margin:0 0 6px;font-size:12px;">
+                  <strong>${esc(g.category)}:</strong> ${g.items.map((i) => esc(i.name)).join(", ")}
+                </p>`
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <section>
+          <h2>Selected Donor &amp; Partner Exposure</h2>
+          <p style="margin:0;font-size:12.2px;">${D.partners.map((p) => esc(p.acronym)).join(" · ")}</p>
+          <p class="note">Represents donor-funded programme exposure and institutional collaboration, not direct employment. Generated dynamically from <code>data/content.js</code>.</p>
+        </section>
+      `;
+    })();
+  </script>
+</body>
+</html>
